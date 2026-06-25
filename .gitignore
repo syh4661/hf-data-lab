@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Hugging Face / dataset caches can grow very large.
+.cache/
+hf_cache/
+data/raw/
+data/cache/
+data/episodes/
+data/videos/
+
+# Generated outputs.
+reports/*
+!reports/.gitkeep
+
+# Local notebooks and scratch files.
+notebooks/*.ipynb
+!notebooks/.gitkeep
+scratch/
+.env
