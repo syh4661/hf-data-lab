@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from trex_lab.schema import split_state, split_tactile_force, tactile_force_array
+from hf_data_lab.profiles.trex import split_state, split_tactile_force, tactile_force_array
 
 
 def test_split_state_uses_documented_blocks() -> None:

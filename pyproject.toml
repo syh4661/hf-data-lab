@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "trex-dataset-lab"
+name = "hf-data-lab"
 version = "0.1.0"
-description = "Exploration utilities for the T-Rex tactile-reactive manipulation dataset."
+description = "Profiles, sampling, reports, and notebook templates for Hugging Face datasets."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -36,10 +36,11 @@ video = [
 ]
 
 [project.scripts]
-trex-lab = "trex_lab.cli:app"
+hf-data-lab = "hf_data_lab.cli:app"
+trex-lab = "hf_data_lab.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/trex_lab"]
+packages = ["src/hf_data_lab"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -51,3 +52,4 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from trex_lab.schema import split_state, split_tactile_force
+from hf_data_lab.profiles.trex import split_state, split_tactile_force
 
 
 def main() -> None:

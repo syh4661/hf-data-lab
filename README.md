@@ -1,13 +1,10 @@
-# T-Rex Dataset Lab
+# HF Data Lab
 
-Working repo for inspecting and experimenting with the
-[zekaiwang/trex_dataset](https://huggingface.co/datasets/zekaiwang/trex_dataset)
-Hugging Face dataset.
+Workbench for inspecting, sampling, reporting on, and analyzing Hugging Face
+datasets without accidentally downloading huge corpora.
 
-The dataset is large: Hugging Face reports 5,473,459 frames, 5,464 episodes,
-about 50 hours at 30 fps, and 1.53 TB of files. This repo is intentionally set
-up around metadata analysis, streaming inspection, and selective episode work.
-Avoid full-frame downloads unless you really mean it.
+The repo started as a T-Rex dataset lab. It is now a broader Hugging Face data
+workspace with T-Rex preserved as the first built-in profile.
 
 ## Quick Start
 
@@ -16,53 +13,72 @@ uv venv
 uv pip install -e ".[dev]"
 ```
 
-Inspect episode metadata:
+List and inspect supported profiles:
 
 ```powershell
-trex-lab summary --out reports/metadata_summary.md
-trex-lab episode 0
+hf-data-lab profiles
+hf-data-lab inspect --profile trex
 ```
 
-Peek at streamed frame rows without downloading the full dataset:
+Generate metadata reports:
 
 ```powershell
+hf-data-lab summary --profile trex --out reports/trex/metadata_summary.md
+```
+
+Stream a bounded sample and optionally save it as a manifest:
+
+```powershell
+hf-data-lab sample --profile trex --config episodes --rows 5
+hf-data-lab sample --profile trex --config frames --rows 100 --out data/manifests/trex_sample.parquet
+```
+
+T-Rex compatibility commands still work:
+
+```powershell
+trex-lab summary --profile trex
 trex-lab peek-frames --rows 3
-trex-lab peek-frames --episode-index 0 --rows 3
 ```
 
-Optional LeRobot loader check:
+## Notebook Templates
 
-```powershell
-uv pip install -e ".[lerobot]"
-trex-lab lerobot-peek --index 0
-```
+Templates live in `notebooks/templates/` and are tracked by git. Working
+notebooks directly under `notebooks/` are ignored so bulky outputs stay local.
 
-## What Is In Here
+- `profile_overview.ipynb`: profile metadata counts, schema preview, split-level
+  sample checks.
+- `trex_episode.ipynb`: selected T-Rex episode metadata, state/action trajectory
+  scaffolding, tactile force heatmap scaffolding.
+
+## Built-In Profiles
+
+| profile | dataset | role |
+| --- | --- | --- |
+| `trex` | `zekaiwang/trex_dataset` | tactile-reactive bimanual manipulation dataset |
+
+The T-Rex dataset is large: Hugging Face reports about 1.53 TB of files. Default
+commands use metadata or bounded streaming samples. Do not run full downloads
+unless that is intentional.
+
+## Project Layout
 
 ```text
-src/trex_lab/
-  schema.py      Known feature dimensions and split helpers.
-  hub.py         Hugging Face dataset loaders and streamed row helpers.
-  reports.py     Metadata summary report generation.
-  cli.py         trex-lab command line app.
+src/hf_data_lab/
+  profile.py       DatasetProfile model.
+  registry.py      Built-in profile registry.
+  hub.py           Hugging Face loading and bounded sampling helpers.
+  reports.py       Markdown/CSV/sample writers.
+  cli.py           hf-data-lab and trex-lab command line app.
+  profiles/trex.py T-Rex profile plus state/tactile schema helpers.
 docs/
-  dataset_notes.md
-  workplan.md
-scripts/
-  smoke.py       Local, no-network schema smoke test.
-tests/
-  test_schema.py
+  datasets/trex.md T-Rex source notes.
+  start_prompt.md  Continuation prompt for future Codex sessions.
+notebooks/templates/
+  profile_overview.ipynb
+  trex_episode.ipynb
 ```
 
-## Source Facts
+## Publishing
 
-- Dataset: `zekaiwang/trex_dataset`
-- Format: LeRobotDataset v3.0
-- License: MIT
-- Paper: arXiv `2606.17055`
-- Frame features include `observation.state` `(58,)`, `action` `(58,)`,
-  and `observation.tactile_force` `(60,)`.
-- Per-episode metadata includes `caption`, `motor_primitive`, `object`, and
-  `target`.
-
-See [docs/dataset_notes.md](docs/dataset_notes.md) for a compact digest.
+This is a new tool repo, not a fork of the Hugging Face dataset. The intended
+public remote is `https://github.com/syh4661/hf-data-lab`.

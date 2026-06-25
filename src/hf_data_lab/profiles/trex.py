@@ -1,18 +1,41 @@
-"""Known T-Rex dataset schema helpers.
-
-The full per-dimension names are available in the dataset's meta/info.json.
-These helpers cover the documented high-level layout and keep local analysis
-code from repeating fragile slice arithmetic.
-"""
+"""T-Rex dataset profile and schema helpers."""
 
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING
 
-import numpy as np
-from numpy.typing import NDArray
+if TYPE_CHECKING:
+    import numpy as np
+    from numpy.typing import NDArray
+
+from hf_data_lab.profile import DatasetProfile
 
 DATASET_ID = "zekaiwang/trex_dataset"
+
+PROFILE = DatasetProfile(
+    key="trex",
+    name="T-Rex Dataset",
+    dataset_id=DATASET_ID,
+    description="Tactile-reactive bimanual manipulation dataset in LeRobotDataset format.",
+    metadata_config="episodes",
+    sample_config="frames",
+    metadata_columns=("caption", "motor_primitive", "object", "target"),
+    count_columns=("motor_primitive", "object", "target"),
+    row_preview_columns=(
+        "episode_index",
+        "frame_index",
+        "timestamp",
+        "observation.state",
+        "action",
+        "observation.tactile_force",
+    ),
+    notes=(
+        "Large dataset: Hugging Face reports about 1.53 TB of files.",
+        "Use metadata, streaming, and selected episodes before downloading media.",
+        "Frame vectors use 58-D state/action and 60-D tactile force layouts.",
+    ),
+)
 
 STATE_DIM = 58
 ACTION_DIM = 58
@@ -33,8 +56,14 @@ STATE_SLICES: Mapping[str, slice] = {
 }
 
 
-def as_vector(values: Sequence[float] | NDArray[np.number], expected_dim: int, name: str) -> NDArray:
+def as_vector(
+    values: Sequence[float] | NDArray[np.number],
+    expected_dim: int,
+    name: str,
+) -> NDArray:
     """Return values as a 1-D numpy vector and validate its documented size."""
+
+    import numpy as np
 
     vector = np.asarray(values)
     if vector.ndim != 1:
@@ -78,7 +107,7 @@ def split_tactile_force(
 
 
 def vector_lengths(row: Mapping[str, object]) -> dict[str, int | None]:
-    """Summarize vector lengths in a frame row from the Hugging Face viewer."""
+    """Summarize vector lengths in a T-Rex frame row."""
 
     keys = ("observation.state", "action", "observation.tactile_force")
     lengths: dict[str, int | None] = {}

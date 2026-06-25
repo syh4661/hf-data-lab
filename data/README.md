@@ -6,9 +6,10 @@ Suggested local layout:
 
 ```text
 data/
-  raw/       optional selected episode downloads
+  manifests/ bounded row or episode samples for analysis
+  raw/       optional selected downloads
   cache/     derived local artifacts
-  episodes/ curated episode manifests
+  episodes/ curated episode assets
   videos/    rendered clips
 ```
 
