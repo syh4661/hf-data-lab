@@ -22,16 +22,24 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
   "ipykernel>=6",
+  "jupyterlab>=4",
   "matplotlib>=3.8",
   "pytest>=8",
   "ruff>=0.5",
   "seaborn>=0.13",
 ]
 lerobot = [
-  "lerobot>=0.3",
+  "av>=15,<16; python_version >= '3.12' and python_version < '3.14'",
+  "datasets>=4.7,<5; python_version >= '3.12' and python_version < '3.14'",
+  "jsonlines>=4,<5; python_version >= '3.12' and python_version < '3.14'",
+  "lerobot>=0.5.1; python_version >= '3.12' and python_version < '3.14'",
+  "pyarrow>=21,<30; python_version >= '3.12' and python_version < '3.14'",
+  "rerun-sdk>=0.24,<0.27; python_version >= '3.12' and python_version < '3.14'",
+  "torchcodec>=0.7,<0.12; python_version >= '3.12' and python_version < '3.14'",
 ]
 video = [
   "av>=12",
+  "hf-xet>=1.1",
   "opencv-python>=4.9",
 ]
 

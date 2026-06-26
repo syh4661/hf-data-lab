@@ -299,3 +299,31 @@ def lerobot_peek(
         shown = str(tuple(shape)) if shape is not None else repr(value)[:120]
         table.add_row(str(key), type(value).__name__, shown)
     console.print(table)
+
+
+@app.command("trex-player")
+def trex_player(
+    episode_index: int = typer.Option(0, help="T-Rex episode_index to play."),
+    out: Path | None = typer.Option(None, help="HTML output path."),
+    streams: str = typer.Option("rgb", help="Video streams to include: rgb, tactile, or all."),
+    max_gb: float = typer.Option(2.0, min=0.01, help="Maximum missing video download size."),
+    cache_dir: Path = typer.Option(
+        Path("hf_cache") / "trex_visual_quickstart",
+        help="Local T-Rex cache root.",
+    ),
+) -> None:
+    """Write a local HTML player for one T-Rex episode."""
+
+    from hf_data_lab.profiles.trex import DATASET_ID
+    from hf_data_lab.profiles.trex_player import write_episode_player
+
+    output = out or Path("reports") / "trex" / f"episode_{episode_index}_player.html"
+    written = write_episode_player(
+        source=DATASET_ID,
+        episode_index=episode_index,
+        output=output,
+        cache_dir=cache_dir,
+        streams=streams,
+        max_gb=max_gb,
+    )
+    console.print(f"Wrote {written}")
